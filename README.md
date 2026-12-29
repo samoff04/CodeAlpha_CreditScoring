@@ -4,10 +4,12 @@ Predicts which loan applicants are likely to have payment difficulties,
 and explains each prediction.
 
 ## Data
+
 [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk/data)
 (Kaggle). Only `application_train.csv` is used. Place it in `data/`.
 
 ## Method
+
 - Treated a placeholder value in employment days as missing
 - Added ratio features such as credit to income
 - Split data into train (70%), validation (15%) and test (15%)
@@ -35,6 +37,8 @@ The trade-off is low precision: only about 1 in 6 flagged applicants had
 difficulties. A flag therefore means "review manually", not "reject".
 
 ## What drives predictions
+Importance is measured with SHAP values on a sample of 5,000 test applicants.
+
 The three strongest factors are `EXT_SOURCE_3`, `EXT_SOURCE_2` and
 `EXT_SOURCE_1` (scores from external sources), followed by credit term
 and goods price.
@@ -62,6 +66,7 @@ For the flagged applicant, `EXT_SOURCE_1`, goods price, credit term and
 employment length push risk up, while age pulls it down.
 
 ## Run
+
 ```
 pip install -r requirements.txt
 python src/explore.py
@@ -71,6 +76,8 @@ streamlit run app.py
 ```
 
 ## Limitations
+
+- Fairness is checked only by gender, not by age or other groups
 - Uses only the main application table
 - Relies heavily on external scores whose calculation is not explained
 - Error costs are assumed
